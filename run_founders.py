@@ -58,8 +58,43 @@ def founders_home():
 base.home = founders_home
 
 
+
+# Public search metadata; account and API routes are excluded from indexing.
+import re as _seo_re
+
+def _seo_home():
+    page = founders_home()
+    page = _seo_re.sub(r'<title>.*?</title>', '<title>WHAT BOUT US™ | AI Companions &amp; Meaningful Conversations</title>', page, count=1, flags=_seo_re.I|_seo_re.S)
+    page = _seo_re.sub(r'<meta\\s+name=["\']description["\'][^>]*>', '', page, flags=_seo_re.I)
+    page = page.replace('</head>', '<meta name="description" content="Discover personalized AI companions, voice conversations and multilingual communication. Someone to talk to, someone who remembers."><link rel="canonical" href="https://whatboutus.com/"><meta property="og:title" content="WHAT BOUT US™ | AI Companions"><meta property="og:description" content="Someone to talk to, someone who remembers."><meta property="og:url" content="https://whatboutus.com/"></head>', 1)
+    return page
+
+base.home = _seo_home
+
 class Handler(live.Handler):
-    pass
+    def do_GET(self):
+        path = urlparse(self.path).path
+        if path in ('/robots.txt', '/sitemap.xml'):
+            if path == '/robots.txt':
+                body = 'User-agent: *\\nDisallow: /account\\nDisallow: /api/\\nDisallow: /admin\\nDisallow: /profile\\nSitemap: https://whatboutus.com/sitemap.xml\\n'
+                mime = 'text/plain; charset=utf-8'
+            else:
+                body = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://whatboutus.com/</loc></url></urlset>'
+                mime = 'application/xml; charset=utf-8'
+            data = body.encode('utf-8')
+            self.send_response(200)
+            self.send_header('Content-Type', mime)
+            self.send_header('Content-Length', str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        return super().do_GET()
+
+    def end_headers(self):
+        if urlparse(self.path).path != '/':
+            self.send_header('X-Robots-Tag', 'noindex, nofollow')
+        return super().end_headers()
+
 
 
 if __name__ == '__main__':
