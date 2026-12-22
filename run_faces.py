@@ -8,7 +8,8 @@ import run_brand
 base = run_brand.base
 STATIC = Path(__file__).resolve().parent / 'static'
 
-# Live Square checkout routes for the two Unlimited plans.
+# Live Square checkout routes for monthly Standard and Unlimited plans.
+SQUARE_PLUS_URL = os.environ.get('SQUARE_PLUS_URL', '').strip()
 SQUARE_UNLIMITED_URL = os.environ.get('SQUARE_UNLIMITED_URL', '').strip()
 SQUARE_UNLIMITED_YEARLY_URL = os.environ.get('SQUARE_UNLIMITED_YEARLY_URL', '').strip()
 
@@ -40,7 +41,9 @@ class FacesHandler(run_brand.BrandedHandler):
         if path == '/checkout':
             plan = parse_qs(u.query).get('plan', [''])[0]
             target = ''
-            if plan == 'unlimited':
+            if plan == 'plus':
+                target = SQUARE_PLUS_URL
+            elif plan == 'unlimited':
                 target = SQUARE_UNLIMITED_URL
             elif plan == 'unlimited-yearly':
                 target = SQUARE_UNLIMITED_YEARLY_URL
