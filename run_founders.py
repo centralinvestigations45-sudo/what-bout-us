@@ -74,6 +74,16 @@ base.home = _seo_home
 class Handler(live.Handler):
     def do_GET(self):
         path = urlparse(self.path).path
+        from urllib.parse import parse_qs
+        import os
+        if path == '/checkout' and parse_qs(urlparse(self.path).query).get('plan', [''])[0] == 'plus':
+            target = os.environ.get('SQUARE_PLUS_URL', '').strip()
+            if target:
+                self.send_response(302)
+                self.send_header('Location', target)
+                self.send_header('Cache-Control', 'no-store')
+                self.end_headers()
+                return
         if path in ('/robots.txt', '/sitemap.xml'):
             if path == '/robots.txt':
                 body = 'User-agent: *\\nDisallow: /account\\nDisallow: /api/\\nDisallow: /admin\\nDisallow: /profile\\nSitemap: https://whatboutus.com/sitemap.xml\\n'
