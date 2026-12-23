@@ -59,15 +59,50 @@ base.home = founders_home
 
 
 
-# Public search metadata; account and API routes are excluded from indexing.
+# Public search metadata; account and API routes remain excluded from indexing.
+import json as _seo_json
 import re as _seo_re
+from html import escape as _seo_escape
+
+_SEO_URL = 'https://www.whatboutus.com/'
+_SEO_TITLE = 'What Bout Us™ | AI Companions, Chat & Voice'
+_SEO_DESCRIPTION = 'Meet 32 AI companions for personalized chat, conversation memory and multilingual communication. Explore memberships for adults 21+ starting at $9.99/month.'
+_SEO_IMAGE = _SEO_URL + 'brand-logo.svg?v=17'
 
 def _seo_home():
     page = founders_home()
-    page = _seo_re.sub(r'<title>.*?</title>', '<title>WHAT BOUT US™ | AI Companions &amp; Meaningful Conversations</title>', page, count=1, flags=_seo_re.I|_seo_re.S)
-    page = _seo_re.sub(r'<meta\\s+name=["\']description["\'][^>]*>', '', page, flags=_seo_re.I)
-    page = page.replace('</head>', '<meta name="description" content="Discover personalized AI companions, voice conversations and multilingual communication. Someone to talk to, someone who remembers."><link rel="canonical" href="https://whatboutus.com/"><meta property="og:title" content="WHAT BOUT US™ | AI Companions"><meta property="og:description" content="Someone to talk to, someone who remembers."><meta property="og:url" content="https://whatboutus.com/"></head>', 1)
-    return page
+    # Replace existing metadata instead of adding a second conflicting Open Graph set.
+    page = _seo_re.sub(r'<title>.*?</title>', '<title>' + _seo_escape(_SEO_TITLE) + '</title>', page, count=1, flags=_seo_re.I|_seo_re.S)
+    page = _seo_re.sub(r"""<meta\b[^>]*(?:name|property)\s*=\s*["'](?:description|robots|og:[^"']+|twitter:[^"']+)["'][^>]*>""", '', page, flags=_seo_re.I)
+    page = _seo_re.sub(r"""<link\b[^>]*rel\s*=\s*["']canonical["'][^>]*>""", '', page, flags=_seo_re.I)
+    tags = [
+        '<meta name="description" content="' + _seo_escape(_SEO_DESCRIPTION, quote=True) + '">',
+        '<meta name="robots" content="index, follow, max-image-preview:large">',
+        '<link rel="canonical" href="' + _SEO_URL + '">',
+    ]
+    for key, value in {
+        'og:type': 'website',
+        'og:site_name': 'What Bout Us™',
+        'og:title': _SEO_TITLE,
+        'og:description': _SEO_DESCRIPTION,
+        'og:url': _SEO_URL,
+        'og:image': _SEO_IMAGE,
+        'og:image:alt': 'What Bout Us AI Companions logo',
+        'og:locale': 'en_US',
+    }.items():
+        tags.append('<meta property="' + key + '" content="' + _seo_escape(value, quote=True) + '">')
+    for key, value in {
+        'twitter:card': 'summary',
+        'twitter:title': _SEO_TITLE,
+        'twitter:description': _SEO_DESCRIPTION,
+    }.items():
+        tags.append('<meta name="' + key + '" content="' + _seo_escape(value, quote=True) + '">')
+    schema = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Organization', '@id': _SEO_URL + '#organization', 'name': 'What Bout Us', 'url': _SEO_URL, 'logo': _SEO_IMAGE},
+        {'@type': 'WebSite', '@id': _SEO_URL + '#website', 'name': 'What Bout Us', 'url': _SEO_URL, 'description': _SEO_DESCRIPTION, 'inLanguage': 'en-US', 'publisher': {'@id': _SEO_URL + '#organization'}},
+    ]}
+    tags.append('<script type="application/ld+json">' + _seo_json.dumps(schema, ensure_ascii=False) + '</script>')
+    return page.replace('</head>', '\n'.join(tags) + '\n</head>', 1)
 
 base.home = _seo_home
 
@@ -86,10 +121,10 @@ class Handler(live.Handler):
                 return
         if path in ('/robots.txt', '/sitemap.xml'):
             if path == '/robots.txt':
-                body = 'User-agent: *\\nDisallow: /account\\nDisallow: /api/\\nDisallow: /admin\\nDisallow: /profile\\nSitemap: https://whatboutus.com/sitemap.xml\\n'
+                body = 'User-agent: *\\nDisallow: /account\\nDisallow: /api/\\nDisallow: /admin\\nDisallow: /profile\\nSitemap: https://www.whatboutus.com/sitemap.xml\\n'
                 mime = 'text/plain; charset=utf-8'
             else:
-                body = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://whatboutus.com/</loc></url></urlset>'
+                body = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.whatboutus.com/</loc></url></urlset>'
                 mime = 'application/xml; charset=utf-8'
             data = body.encode('utf-8')
             self.send_response(200)
@@ -101,7 +136,7 @@ class Handler(live.Handler):
         return super().do_GET()
 
     def end_headers(self):
-        if urlparse(self.path).path != '/':
+        if urlparse(self.path).path not in ('/', '/robots.txt', '/sitemap.xml', '/brand-logo.svg', '/brand-logo', '/brand-logo.jpg', '/brand-logo.png', '/favicon.ico'):
             self.send_header('X-Robots-Tag', 'noindex, nofollow')
         return super().end_headers()
 
