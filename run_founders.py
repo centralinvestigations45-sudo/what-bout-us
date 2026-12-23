@@ -65,8 +65,8 @@ import re as _seo_re
 from html import escape as _seo_escape
 
 _SEO_URL = 'https://www.whatboutus.com/'
-_SEO_TITLE = 'What Bout Us™ | AI Companions, Chat & Voice'
-_SEO_DESCRIPTION = 'Meet 32 AI companions for personalized chat, conversation memory and multilingual communication. Explore memberships for adults 21+ starting at $9.99/month.'
+_SEO_TITLE = 'What Bout Us™ | AI Companion & Virtual Friend Chat'
+_SEO_DESCRIPTION = 'Find your AI companion among 32 virtual friends. Enjoy personalized chat, conversation memory and multilingual options. Plans for adults 21+ from $9.99/month.'
 _SEO_IMAGE = _SEO_URL + 'brand-logo.svg?v=17'
 
 def _seo_home():
@@ -102,7 +102,29 @@ def _seo_home():
         {'@type': 'WebSite', '@id': _SEO_URL + '#website', 'name': 'What Bout Us', 'url': _SEO_URL, 'description': _SEO_DESCRIPTION, 'inLanguage': 'en-US', 'publisher': {'@id': _SEO_URL + '#organization'}},
     ]}
     tags.append('<script type="application/ld+json">' + _seo_json.dumps(schema, ensure_ascii=False) + '</script>')
-    return page.replace('</head>', '\n'.join(tags) + '\n</head>', 1)
+    page = page.replace('</head>', '\n'.join(tags) + '\n</head>', 1)
+    # Original, visible answers to common AI companion search questions.
+    faq = '''<section id="ai-companion-faq" style="max-width:980px;margin:26px auto;padding:0 18px">
+  <div class="card" style="padding:24px">
+    <h2>AI Companion Chat: Frequently Asked Questions</h2>
+    <h3>What is an AI companion?</h3>
+    <p class="sub">An AI companion is a digital conversation partner. What Bout Us offers 32 AI characters with different personalities for adults looking for a virtual friend, casual conversation or a new way to share interests.</p>
+    <h3>Can my AI companion remember our conversations?</h3>
+    <p class="sub">Conversation memory is included in our listed memberships to help build continuity across chats. AI memory may be imperfect.</p>
+    <h3>Can I talk to an AI companion by voice?</h3>
+    <p class="sub">Our Unlimited membership includes voice-ready conversations, and the monthly Plus plan includes text chat. Explore the <a href="/#companions">AI companion personalities</a> to get started.</p>
+    <h3>Are there multilingual AI companions?</h3>
+    <p class="sub">Our service offers conversation in multiple languages, so you can choose how you communicate.</p>
+    <h3>How much does an AI companion membership cost?</h3>
+    <p class="sub">Monthly Plus membership starts at $9.99, and monthly Unlimited membership is $14.99. What Bout Us is designed for adults aged 21 and older.</p>
+    <p class="sub">AI companions are not people, therapists or emergency services. They are intended to complement, not replace, human relationships and professional care.</p>
+    <a class="btn" href="/#companions">Meet the AI Companions</a>
+  </div>
+</section>'''
+    if '</main>' in page:
+        pos = page.rfind('</main>')
+        return page[:pos] + faq + page[pos:]
+    return page.replace('</body>', faq + '</body>', 1)
 
 base.home = _seo_home
 
