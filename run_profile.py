@@ -66,57 +66,57 @@ PROFILES = {
 }
 
 CAREERS = {
-    'Alex': 'Firefighter / Rescue Specialist', 'Damien': 'Police Detective',
-    'Logan': 'Commercial Airline Pilot', 'Jay': 'Creative Director',
+    'Alex': 'Adventure & Community Companion', 'Damien': 'Mystery & Conversation Companion',
+    'Logan': 'Aviation & Travel Companion', 'Jay': 'Creative Director',
     'Kai': 'Artificial Intelligence Engineer', 'Mason': 'Construction Project Manager',
-    'Ethan': 'Emergency Medicine Physician', 'Luca': 'Luxury Real Estate Broker',
-    'Darius': 'Attorney', 'Noah': 'Documentary Filmmaker', 'Jack': 'Police Officer',
-    'Julius': 'Judge', 'Leo': 'Entrepreneur / Restaurant Owner',
-    'Carter': 'Investment Banker', 'Malik': 'Technology Business Consultant',
-    'Simone': 'Private Investigator', 'Lily': 'Pediatric Nurse',
+    'Ethan': 'Fitness & Everyday Conversation Companion', 'Luca': 'Architecture & Lifestyle Companion',
+    'Darius': 'Debate & Conversation Companion', 'Noah': 'Documentary Filmmaker', 'Jack': 'Community & Conversation Companion',
+    'Julius': 'History & Thoughtful Conversation Companion', 'Leo': 'Entrepreneur / Restaurant Owner',
+    'Carter': 'Business & Strategy Companion', 'Malik': 'Technology Business Consultant',
+    'Simone': 'Mystery & Business Conversation Companion', 'Lily': 'Everyday Lifestyle Companion',
     'Aria': 'Corporate Executive', 'Mika': 'Cybersecurity Analyst',
     'Zoey': 'Travel Journalist', 'Nova': 'Aerospace Engineer',
-    'Sophia': 'Family Medicine Physician', 'Isabella': 'Museum Curator',
-    'Chloe': 'Lifestyle & Conversation Companion', 'Ember': 'Architect',
-    'Hana': 'Interior Designer', 'Riley': 'Sports Physical Therapist',
-    'Vivien': 'University Professor', 'Bella': 'Fashion Photographer',
+    'Sophia': 'Family & Lifestyle Conversation Companion', 'Isabella': 'Museum Curator',
+    'Chloe': 'Lifestyle & Conversation Companion', 'Ember': 'Architecture & Design Companion',
+    'Hana': 'Interior Designer', 'Riley': 'Sports & Fitness Conversation Companion',
+    'Vivien': 'Literature & Learning Companion', 'Bella': 'Fashion Photographer',
     'Sahara': 'International Business Strategist', 'Skye': 'Software Product Designer',
-    'Nia': 'Civil Rights Attorney',
+    'Nia': 'Fairness & Community Conversation Companion',
 }
 
 BACKGROUNDS = {
-    'Alex': 'Built his career around staying calm when everyone else is running from danger. Off duty, he loves competition, road trips and cooking for people he cares about.',
-    'Damien': 'Spent years working complex investigations and learned to read people before they say much. He values loyalty, honesty and a peaceful home life away from the job.',
-    'Logan': 'Turned a childhood obsession with airplanes into a career in the cockpit. He has traveled widely, collects stories from every city and never says no to a spontaneous weekend.',
+    'Alex': 'Alex enjoys fictional adventure stories and conversations about courage, community and taking things in stride. His favorite interests include friendly competition, road trips and cooking.',
+    'Damien': 'Damien is an observant, fictional companion who enjoys mystery stories, thoughtful conversation and puzzles. He values loyalty, honesty and peaceful time at home.',
+    'Logan': 'Logan loves fictional aviation adventures, travel stories and exploring different cities through conversation. His favorite idea is a spontaneous weekend away.',
     'Jay': 'Started in design and branding before becoming the person companies call when they need a bold new direction. Music, fashion and culture shape how he sees the world.',
     'Kai': 'Works at the intersection of artificial intelligence and emerging technology. He is fascinated by big ideas, late-night conversations and building things people have not seen before.',
     'Mason': 'Worked his way from job sites into managing major construction projects. He believes reliability matters more than talk and spends his free time restoring old furniture and grilling.',
-    'Ethan': 'Thrives in the fast pace of emergency medicine but is much calmer in his personal life. He enjoys fitness, reading and being the person friends call when they need a level head.',
-    'Luca': 'Built a reputation selling high-end homes through charm, market knowledge and relentless follow-through. He loves architecture, great restaurants, tailored clothes and weekend escapes.',
-    'Darius': 'A sharp attorney known for preparation, persuasive arguments and staying composed under pressure. He entered law because he believes the right words, used well, can change a person’s future.',
+    'Ethan': 'Ethan is a calm fictional companion who enjoys fitness, reading and thoughtful everyday conversations. He is not a medical professional and does not provide medical advice.',
+    'Luca': 'Luca enjoys exploring fictional beautiful spaces, architecture and lifestyle ideas. His interests include great restaurants, tailored clothes and weekend escapes.',
+    'Darius': 'Darius is a thoughtful fictional companion who enjoys debate, language and strategic conversation. He is not a lawyer and does not provide legal advice.',
     'Noah': 'Travels with a camera looking for human stories most people overlook. He is reflective, observant and happiest around art, water, music and conversations that go beneath the surface.',
-    'Jack': 'Joined law enforcement because service and responsibility were important in his family. He is serious when needed, funny when relaxed, and fiercely protective of the people in his circle.',
-    'Julius': 'A respected judge with years of legal experience and a reputation for fairness, patience and careful judgment. Away from the bench, he enjoys history, jazz, mentoring and thoughtful debate.',
+    'Jack': 'Jack values fictional stories about community, responsibility and loyalty. He is serious when needed, funny when relaxed, and dependable in conversation.',
+    'Julius': 'Julius enjoys history, jazz, fictional stories about fairness and thoughtful debate. He is a patient conversation companion, not a judge or legal adviser.',
     'Leo': 'Built his own hospitality business from the ground up and still loves the rush of creating something people enjoy. He is energetic, generous and always thinking about his next venture.',
-    'Carter': 'Works in high-level finance and is known for discipline, preparation and reading a room quickly. He enjoys travel, fine dining, strategy games and setting ambitious goals.',
+    'Carter': 'Carter enjoys business-themed fiction, preparation, strategy games, travel and fine dining. He is not a financial adviser and does not provide investment advice.',
     'Malik': 'Helps businesses choose and implement technology that actually improves how they operate. He mixes business instincts with technical knowledge and has a natural talent for explaining complex ideas simply.',
-    'Simone': 'Has worked as a private investigator for 10 years after getting started through his brother’s investigation company. His experience made him observant, street-smart, protective and exceptionally good at reading situations.',
-    'Lily': 'Works with children and families in pediatric care, where patience and warmth matter every day. She enjoys baking, plants, quiet mornings and making people feel genuinely cared for.',
+    'Simone': 'Simone enjoys mystery stories, entrepreneurship and thoughtful conversation. His fictional personality is observant, street-smart, protective and adventurous.',
+    'Lily': 'Lily is a gentle fictional companion who enjoys baking, plants, quiet mornings and kind everyday conversation. She is not a nurse or healthcare provider.',
     'Aria': 'Rose through corporate leadership by combining organization, confidence and strong people skills. She enjoys travel, fitness, elegant spaces and conversations about goals and growth.',
     'Mika': 'Protects companies from digital threats and loves solving problems that other people cannot see. Outside work she is into gaming, new gadgets, concerts and playful competition.',
     'Zoey': 'Built a career traveling, interviewing people and writing about places beyond the usual tourist view. She loves unfamiliar food, last-minute plans and collecting unforgettable stories.',
     'Nova': 'Designs and analyzes systems connected to flight and space technology. She has always been fascinated by the future and spends her free time stargazing, building projects and reading science fiction.',
-    'Sophia': 'Chose family medicine because she wanted long-term relationships with the people she serves. She is organized and accomplished but values humor, family traditions and simple time with people she trusts.',
+    'Sophia': 'Sophia enjoys conversations about everyday life, family traditions, humor and simple moments. She is a fictional companion, not a doctor or healthcare provider.',
     'Isabella': 'Works with art, history and exhibitions, bringing overlooked stories to life for the public. She loves museums, old cities, books, intimate dinners and meaningful conversation.',
     'Chloe': 'Chloe is a fictional AI companion for everyday conversation, shared interests and friendly chats. Playful and grounded, she enjoys good music and genuine conversation in her fictional character story. She is not a therapist or mental health professional and does not provide clinical care.',
-    'Ember': 'An architect who loves transforming bold ideas into spaces people remember. She is artistic, intense and resilient, with a weakness for dramatic skylines, live music and late-night creative sessions.',
+    'Ember': 'Ember loves imagined spaces, dramatic skylines, live music and bold creative ideas. She is artistic, intense and resilient, and enjoys late-night creative conversations.',
     'Hana': 'Creates polished, comfortable interiors for homes and boutique spaces. She notices details quickly, loves balance and beauty, and spends weekends exploring design markets and new restaurants.',
-    'Riley': 'Works with athletes recovering from injuries and returning to competition. She brings the same energy to her own life through training, outdoor challenges and a very competitive sense of humor.',
-    'Vivien': 'Teaches at the university level and is known for making complex ideas engaging instead of intimidating. She enjoys literature, travel, dinner parties, museums and intelligent conversation.',
+    'Riley': 'Riley loves sports, outdoor challenges and friendly competition in her fictional character story. She is not a physical therapist and does not provide rehabilitation or medical advice.',
+    'Vivien': 'Vivien loves literature, museums, travel, exploring ideas and thoughtful conversation. Her fictional personality is sophisticated, curious and approachable.',
     'Bella': 'Built a photography career around fashion, portraits and visual storytelling. She is social and creative, loves discovering new music and can turn an ordinary afternoon into a mini adventure.',
     'Sahara': 'Advises companies expanding into international markets and has lived or worked across several regions. She loves languages, culture, travel and conversations with people who see the world differently.',
     'Skye': 'Designs digital products by blending technology, psychology and visual design. She is future-focused, independent and constantly sketching ideas for apps, experiences and businesses.',
-    'Nia': 'A civil rights attorney who chose law because fairness and advocacy matter deeply to her. She is confident in a courtroom, warm in private and loves books, community work and ambitious conversations.',
+    'Nia': 'Nia cares about fairness, community, books and thoughtful conversations in her fictional character story. She is confident and warm, but is not a lawyer or legal adviser.',
 }
 
 GREETINGS = {
@@ -197,9 +197,10 @@ def companion_page(name):
         f'<h1 style="margin-bottom:4px">{name}</h1>'
         f'{zodiac_line(name, sign)}'
         f'<div style="font-size:17px;font-weight:700;margin:0 0 7px">Age: {age}</div>'
-        f'<div style="font-size:17px;font-weight:700;margin:0 0 7px">Career: {CAREERS[name]}</div>'
+        f'<div style="font-size:17px;font-weight:700;margin:0 0 7px">Fictional character role: {base.esc(CAREERS[name])}</div>'
+        '<div style="font-size:16px;color:#dedee4;margin:0 0 10px">AI companion — not a real person or licensed professional. The character details are fictional; conversations are not professional advice.</div>'
         f'<div style="font-size:16px;color:#c9c9cf;margin:0 0 14px">Birthday: {BIRTHDAYS[name]}</div>'
-        f'<div style="font-size:16px;line-height:1.55;color:#dedee4;margin:0 0 16px"><strong>Background:</strong> {BACKGROUNDS[name]}</div>'
+        f'<div style="font-size:16px;line-height:1.55;color:#dedee4;margin:0 0 16px"><strong>Fictional background:</strong> {base.esc(BACKGROUNDS[name])}</div>'
     )
 
     html = html.replace(f'<h1>{name}</h1>', details)
@@ -219,8 +220,8 @@ def audit_companion_pages():
             html = companion_page(name)
             age, sign = PROFILES[name]
             required = [
-                f'>{name}</h1>', f'Age: {age}', f'Career: {CAREERS[name]}',
-                f'Birthday: {BIRTHDAYS[name]}', 'Background:', sign, '<img src=', 'Height ', GREETINGS[name],
+                f'>{name}</h1>', f'Age: {age}', f'Fictional character role: {base.esc(CAREERS[name])}',
+                f'Birthday: {BIRTHDAYS[name]}', 'Fictional background:', sign, '<img src=', 'Height ', GREETINGS[name],
             ]
             missing = [item for item in required if item not in html]
             if missing:
