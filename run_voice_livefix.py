@@ -23,6 +23,7 @@ def _support_signature_panel():
   <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:15px">
     <a href="/email" style="color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.2);padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.06)">✉ Email Support</a>
     <a href="https://www.whatboutus.com" style="color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.2);padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.06)">🌐 www.whatboutus.com</a>
+    <a href="https://www.facebook.com/1588391644351582/" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.2);padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.06);font-size:16px">Follow us on Facebook</a>
   </div>
   <div style="margin-top:12px;font-size:14px;color:#fff">support@whatboutus.com</div>
   <div style="margin-top:18px;color:#cfc9e8;font-size:14px">Chat • Voice • Personality • 10 Languages</div>
